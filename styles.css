@@ -1,0 +1,1552 @@
+/* ==========================================================================
+   Aviora Global Mobility — Exact Brochure Design System
+   Palette, typography and alternating surfaces matched verbatim to
+   Aviora_Global_Mobility_Brochure.pdf
+   ========================================================================== */
+
+:root {
+  /* Exact PDF palette */
+  --navy: #14274e;
+  --navy-deep: #0c1a38;
+  --ink: #1b2438;
+  --muted: #5a6479;
+  --gold: #b69a60;
+  --gold-dark: #8a6f36;
+  --cream: #f6f4ee;
+  --white: #ffffff;
+  --border: #dde1ea;
+  --on-dark-body: #bcc5d8;
+  --on-dark-callout: #c8d0e2;
+
+  /* Exact PDF opacity accents */
+  --gold-border-soft: rgba(182, 154, 96, 0.5);
+  --gold-divider: rgba(182, 154, 96, 0.45);
+  --gold-hairline: rgba(182, 154, 96, 0.25);
+
+  /* Exact PDF typography */
+  --font-serif: 'Crimson Text', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Motion tokens (Emil Kowalski easing scale) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layout */
+  --container: 980px;
+  --radius: 2px;
+  --header-height: 76px;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dt,
+dd,
+blockquote {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1.75rem;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+}
+
+/* ==========================================================================
+   Logo Plaque (Matches Brochure Cover & Contact White Plaque on Navy)
+   ========================================================================== */
+.logo-plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white);
+  border-radius: var(--radius);
+}
+
+.logo-plaque--header {
+  padding: 0.32rem 0.7rem;
+}
+
+.logo-plaque--footer {
+  padding: 0.75rem 1.35rem;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-logo {
+  height: 72px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   Sticky Header & Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(20, 39, 78, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: 1.5rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 160ms var(--ease-out);
+}
+
+.brand-link:active {
+  transform: scale(0.97);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--on-dark-body);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.site-nav .nav-cta {
+  padding: 0.48rem 1.05rem;
+  border: 1px solid var(--gold-border-soft);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-weight: 600;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.site-nav .nav-cta:active {
+  transform: scale(0.97);
+}
+
+/* Mobile Nav Toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background-color: transparent;
+  border: 1px solid var(--gold-border-soft);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), border-color 180ms ease;
+}
+
+.nav-toggle:active {
+  transform: scale(0.95);
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--white);
+  border-radius: 1px;
+  transition: transform 200ms var(--ease-out), opacity 180ms ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Dropdown Panel (Compositor-only transform + opacity) */
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--navy-deep);
+  border-bottom: 1px solid var(--gold-divider);
+  transform-origin: top center;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.mobile-nav[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  padding-block: 0.75rem 1.35rem;
+}
+
+.mobile-nav a {
+  padding: 0.72rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(182, 154, 96, 0.18);
+  transition: color 180ms ease;
+}
+
+.mobile-nav a:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav .mobile-nav-wa {
+  margin-top: 1rem;
+  padding: 0.78rem 1.15rem;
+  text-align: center;
+  background-color: var(--gold);
+  color: var(--navy);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: transform 160ms var(--ease-out), background-color 180ms ease;
+}
+
+.mobile-nav .mobile-nav-wa:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   Typography Helpers & Section Chrome
+   ========================================================================== */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow--gold {
+  color: var(--gold);
+}
+
+.eyebrow--gold-dark {
+  color: var(--gold-dark);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+.section-title--on-dark {
+  color: var(--white);
+}
+
+.section-rule {
+  display: block;
+  width: 34px;
+  height: 3px;
+  background-color: var(--gold);
+  margin-top: 1.15rem;
+}
+
+.section-lead {
+  margin-top: 1.25rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.section-lead--on-dark {
+  color: var(--on-dark-body);
+}
+
+.section-footnote {
+  margin-top: 2rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.inline-link {
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+/* Alternating Surfaces Matching PDF Pages 2–7 */
+.section {
+  padding-block: 5.25rem;
+}
+
+.section--white {
+  background-color: var(--white);
+  color: var(--ink);
+}
+
+.section--cream {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Page 1: Hero / Cover
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--navy);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100svh - var(--header-height));
+}
+
+.hero-globe {
+  position: absolute;
+  top: -1.5rem;
+  right: max(-3rem, calc((100% - var(--container)) / 2 - 4.5rem));
+  width: min(610px, 60vw);
+  height: auto;
+  opacity: 0.28;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-body {
+  position: relative;
+  z-index: 1;
+  padding-block: 5.5rem 5rem;
+  margin-block: auto;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6.4vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin-top: 1.5rem;
+}
+
+.hero-title-light {
+  display: block;
+  color: var(--white);
+}
+
+.hero-title-gold {
+  display: block;
+  color: var(--gold);
+}
+
+.hero-lead {
+  margin-top: 1.75rem;
+  max-width: 52ch;
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--on-dark-body);
+}
+
+.hero-kicker {
+  margin-top: 1.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.35rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  border-color: var(--gold-border-soft);
+  color: var(--white);
+}
+
+/* Cover Bottom Strip (Exact #0c1a38 + 3px Gold Rule from Page 1) */
+.hero-strip {
+  position: relative;
+  z-index: 1;
+  background-color: var(--navy-deep);
+  border-top: 3px solid var(--gold);
+  padding-block: 1.85rem;
+}
+
+.hero-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.hero-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.hero-strip-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-strip-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+/* ==========================================================================
+   Page 2: About Us
+   ========================================================================== */
+.editorial-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.75rem;
+  margin-bottom: 3rem;
+}
+
+.editorial-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.pillars-list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.pillar-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pillar-num {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--gold-dark);
+}
+
+.pillar-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--navy);
+}
+
+.pillar-desc {
+  margin-top: 0.35rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--muted);
+  max-width: 66ch;
+}
+
+/* Dark Navy Quote / CTA Banners (Pages 2 & 7) */
+.dark-banner {
+  display: block;
+  margin-top: 3rem;
+  background-color: var(--navy);
+  border-left: 5px solid var(--gold);
+  padding: 2.1rem 2.5rem;
+  text-decoration: none;
+}
+
+.dark-banner-quote {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.3vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--white);
+  max-width: 54ch;
+}
+
+.dark-banner-meta {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.dark-banner--cta {
+  transition: background-color 180ms ease, transform 160ms var(--ease-out);
+}
+
+.dark-banner--cta:active {
+  transform: scale(0.99);
+}
+
+/* ==========================================================================
+   Pages 3 & 4: Service Cards (Visa Services & Travel Services)
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.85rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--navy);
+}
+
+.service-intro {
+  margin-top: 0.45rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.service-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.service-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.service-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 7px;
+  height: 2px;
+  background-color: var(--gold);
+}
+
+/* ==========================================================================
+   Page 4: Our Position on Flight Reservations Callout
+   ========================================================================== */
+.position-callout {
+  margin-top: 2.75rem;
+  background-color: var(--navy);
+  border-left: 5px solid var(--gold);
+  padding: 2.35rem 2.65rem;
+  color: var(--on-dark-callout);
+}
+
+.position-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.7vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--white);
+  max-width: 44ch;
+}
+
+.position-lead {
+  margin-top: 0.95rem;
+  max-width: 68ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--on-dark-callout);
+}
+
+.position-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2.75rem;
+  margin-top: 1.9rem;
+}
+
+.position-subhead {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.55rem;
+}
+
+.position-body {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--on-dark-callout);
+}
+
+/* ==========================================================================
+   Page 5: How It Works & Visa Categories
+   ========================================================================== */
+.steps-list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-num {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold-dark);
+}
+
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--navy);
+}
+
+.step-desc {
+  margin-top: 0.38rem;
+  max-width: 68ch;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.categories-block {
+  margin-top: 3.25rem;
+}
+
+.categories-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.7rem;
+  margin-top: 0.95rem;
+}
+
+.categories-list li {
+  padding: 0.45rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--navy);
+  background-color: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   Page 6: Visa Essentials Table & Fees
+   ========================================================================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.essentials-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.essentials-table thead th {
+  padding: 0.85rem 1.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background-color: var(--navy);
+}
+
+.essentials-table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.essentials-table tbody th,
+.essentials-table tbody td {
+  padding: 1.05rem 1.15rem;
+  vertical-align: top;
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+
+.essentials-table tbody th {
+  width: 28%;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.essentials-table tbody td {
+  color: var(--muted);
+}
+
+.fees-block {
+  margin-top: 3.75rem;
+}
+
+.fees-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  margin-top: 1.25rem;
+}
+
+.fee-item {
+  border-left: 3px solid var(--gold);
+  padding-left: 1.25rem;
+}
+
+.fee-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--navy);
+}
+
+.fee-desc {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Page 7: Questions / Straight Answers (Open 2-Column Brochure Grid)
+   ========================================================================== */
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 3.25rem;
+}
+
+.qa-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.qa-question {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.qa-answer {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Page 8: Contact & Footer
+   ========================================================================== */
+.contact-section {
+  background-color: var(--navy);
+  color: var(--white);
+  padding-block: 5.5rem 3.25rem;
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background-color: transparent;
+  border: 1px solid var(--gold-border-soft);
+  border-radius: var(--radius);
+  text-decoration: none;
+  min-width: 0;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.contact-card--link:active {
+  transform: scale(0.98);
+}
+
+.contact-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.contact-medallion svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.contact-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.contact-value {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--white);
+  overflow-wrap: break-word;
+}
+
+.contact-value--email {
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  margin-top: 4rem;
+}
+
+.footer-logo-link {
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out);
+}
+
+.footer-logo-link:active {
+  transform: scale(0.97);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gold-divider);
+}
+
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.footer-division {
+  font-size: 0.85rem;
+  color: var(--on-dark-body);
+}
+
+/* ==========================================================================
+   Pointer-Gated Hover Interactions (Fine Pointer Devices Only)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover {
+    color: var(--white);
+  }
+
+  .site-nav .nav-cta:hover {
+    border-color: var(--gold);
+    background-color: rgba(182, 154, 96, 0.14);
+    color: var(--white);
+  }
+
+  .nav-toggle:hover {
+    border-color: var(--gold);
+  }
+
+  .btn-gold:hover {
+    background-color: #c5ab73;
+    border-color: #c5ab73;
+  }
+
+  .btn-outline-light:hover {
+    border-color: var(--gold);
+    background-color: rgba(182, 154, 96, 0.12);
+  }
+
+  .hero-strip-value[href]:hover {
+    color: var(--gold);
+  }
+
+  .inline-link:hover {
+    color: var(--gold-dark);
+  }
+
+  .dark-banner--cta:hover {
+    background-color: #19305e;
+  }
+
+  .contact-card--link:hover {
+    border-color: var(--gold);
+    background-color: rgba(182, 154, 96, 0.08);
+  }
+}
+
+/* ==========================================================================
+   Motion: Hero First-Load Entrance & Once-Only Scroll Reveals
+   (Compositor-only transform, opacity & clip-path; never blocks interaction)
+   ========================================================================== */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.js-motion .hero-enter {
+  opacity: 0;
+  animation: heroEnter 420ms var(--ease-out) var(--delay, 0ms) forwards;
+}
+
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out);
+}
+
+.js-motion [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-motion [data-reveal] .section-rule {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 500ms var(--ease-in-out) 120ms;
+}
+
+.js-motion [data-reveal][data-visible="true"] .section-rule {
+  clip-path: inset(0 0 0 0);
+}
+
+.js-motion [data-reveal-group]:not([data-settled="true"]) > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 420ms var(--ease-out) var(--stagger, 0ms),
+    transform 420ms var(--ease-out) var(--stagger, 0ms);
+}
+
+.js-motion [data-reveal-group][data-visible="true"]:not([data-settled="true"]) > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced Motion: Gentler opacity-only transitions, zero spatial movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .js-motion .hero-enter {
+    animation: fade 300ms ease forwards;
+  }
+
+  .js-motion [data-reveal],
+  .js-motion [data-reveal-group]:not([data-settled="true"]) > * {
+    transform: none;
+    transition: opacity 250ms ease;
+  }
+
+  .js-motion [data-reveal] .section-rule {
+    clip-path: none;
+    transition: none;
+  }
+
+  .mobile-nav,
+  .mobile-nav[data-open="true"] {
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+
+  .btn:active,
+  .brand-link:active,
+  .site-nav .nav-cta:active,
+  .nav-toggle:active,
+  .mobile-nav .mobile-nav-wa:active,
+  .dark-banner--cta:active,
+  .contact-card--link:active,
+  .footer-logo-link:active {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 880px) {
+  .site-nav {
+    gap: 1.15rem;
+  }
+
+  .fees-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .container {
+    padding-inline: 1.25rem;
+  }
+
+  .brand-logo {
+    height: 38px;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-body {
+    padding-block: 3.75rem 3.5rem;
+  }
+
+  .hero-globe {
+    width: 420px;
+    right: -5.5rem;
+    top: -1rem;
+    opacity: 0.22;
+  }
+
+  .hero-strip-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .section,
+  .contact-section {
+    padding-block: 3.75rem;
+  }
+
+  .editorial-columns,
+  .cards-grid,
+  .position-grid,
+  .qa-grid,
+  .contact-list {
+    grid-template-columns: 1fr;
+  }
+
+  .position-callout {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .dark-banner {
+    padding: 1.65rem 1.5rem;
+  }
+
+  .pillar-item,
+  .step-item {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .fees-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .essentials-table thead {
+    display: none;
+  }
+
+  .essentials-table,
+  .essentials-table tbody,
+  .essentials-table tr,
+  .essentials-table th,
+  .essentials-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .essentials-table tbody tr {
+    padding: 1rem 0;
+  }
+
+  .essentials-table tbody th {
+    padding: 0 0 0.3rem;
+    width: 100%;
+  }
+
+  .essentials-table tbody td {
+    padding: 0;
+  }
+
+  .footer-logo {
+    height: 58px;
+  }
+}
+
+/* ==========================================================================
+   Service Flyer Modal
+   ========================================================================== */
+body.modal-open {
+  overflow: hidden;
+}
+
+button.btn {
+  cursor: pointer;
+}
+
+/* Modal Shell */
+.flyer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.flyer-modal[hidden] {
+  display: none;
+}
+
+.flyer-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 26, 56, 0.84);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.flyer-modal[data-open="true"] .flyer-modal__backdrop {
+  opacity: 1;
+}
+
+.flyer-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1000px, 100%);
+  max-height: calc(100svh - 2rem);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border: 1px solid var(--gold-border-soft);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 64px rgba(12, 26, 56, 0.45);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px) scale(0.985);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.flyer-modal[data-open="true"] .flyer-modal__dialog {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.flyer-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  background-color: var(--navy);
+  color: var(--white);
+  border-bottom: 1px solid var(--gold-hairline);
+  flex-shrink: 0;
+}
+
+.flyer-modal__heading {
+  min-width: 0;
+}
+
+.flyer-modal__eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1.2;
+}
+
+.flyer-modal__title {
+  margin-top: 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.flyer-modal__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.flyer-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--gold-border-soft);
+  border-radius: var(--radius);
+  color: var(--white);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 160ms var(--ease-out);
+}
+
+.flyer-modal__close svg {
+  width: 17px;
+  height: 17px;
+}
+
+.flyer-modal__close:active {
+  transform: scale(0.95);
+}
+
+.flyer-modal__body {
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.flyer-modal__iframe {
+  display: block;
+  width: 100%;
+  height: min(78svh, 880px);
+  border: 0;
+  background-color: var(--white);
+}
+
+.flyer-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.flyer-modal__note {
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.flyer-modal__note strong {
+  color: var(--navy);
+}
+
+.flyer-modal__cta {
+  padding: 0.62rem 1.15rem;
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flyer-modal__close:hover {
+    border-color: var(--gold);
+    background-color: rgba(182, 154, 96, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flyer-modal__backdrop,
+  .flyer-modal__dialog {
+    transition: opacity 180ms ease;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .flyer-modal {
+    padding: 0.65rem;
+  }
+
+  .flyer-modal__header {
+    padding: 0.85rem 1rem;
+  }
+
+  .flyer-modal__footer {
+    padding: 0.75rem 1rem;
+  }
+
+  .flyer-modal__cta {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet
+   ========================================================================== */
+@media print {
+  .site-header {
+    position: static;
+  }
+
+  .site-nav,
+  .nav-toggle,
+  .mobile-nav,
+  .hero-actions {
+    display: none !important;
+  }
+
+  .js-motion .hero-enter,
+  .js-motion [data-reveal],
+  .js-motion [data-reveal-group] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .service-card,
+  .pillar-item,
+  .step-item,
+  .fee-item,
+  .qa-item,
+  .contact-card,
+  .dark-banner,
+  .position-callout {
+    break-inside: avoid;
+  }
+}
